@@ -1,0 +1,18 @@
+name: DIFF-1291 bot push fixture
+on:
+  push:
+    branches: ["diff-1291/e3-head"]
+permissions:
+  contents: write
+jobs:
+  bot-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date > diff-1291-e3-bot.txt
+          git add diff-1291-e3-bot.txt
+          git commit -m "Bot change"
+          git push
