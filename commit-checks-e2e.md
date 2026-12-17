@@ -1,3 +1,3 @@
 # Commit checks
 
-This file tests the checks of a pull request.
+This file is very obviously just a really simple test that was written by a bot.
