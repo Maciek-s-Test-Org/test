@@ -1,7 +1,8 @@
 name: DIFF-1291 fixture
-on: pull_request
+on: [pull_request, pull_request_review]
 jobs:
   d1291-ok:
+    if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - run: echo ok
