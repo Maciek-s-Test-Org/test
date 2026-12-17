@@ -1,0 +1,12 @@
+name: DIFF-1291 fixture
+on: pull_request
+jobs:
+  d1291-ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  d1291-skipped:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo never
