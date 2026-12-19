@@ -1,0 +1,9 @@
+name: d1291-title
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+jobs:
+  d1291-title:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

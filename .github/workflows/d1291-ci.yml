@@ -1,0 +1,12 @@
+name: d1291-ci
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+concurrency:
+  group: d1291-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  d1291-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 50
