@@ -1,0 +1,20 @@
+name: d1291-botpush
+on:
+  push:
+    branches: ['diff-1291/g1-head']
+    paths: ['.github/botpush-trigger']
+permissions:
+  contents: write
+jobs:
+  botpush:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: TestLinear-patch-25
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "bot $(date +%s)" >> diff-1291-agent.txt
+          git commit -am "Bot-pushed change (temporary, DIFF-1291 test)"
+          git push origin HEAD:TestLinear-patch-25
